@@ -1,0 +1,3 @@
+title: "Mature Trees"
+description: "Arbor Trees, Bonbon Trees, Ovagro Nodes and Tower Kelp grow their branches, vines and stalks in fully grown instead of waiting for them one at a time. By default this applies only to trees created by pasting a template (debug or sandbox), which otherwise come out as a bare trunk. Options in the Mods menu extend it to every tree, or to instant regrowth after harvest, and switch each tree type on or off. Branches are still placed only where the game itself would place them."
+staticID: ONI.MatureTrees
