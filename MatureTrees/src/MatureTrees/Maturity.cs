@@ -33,6 +33,75 @@ namespace MatureTrees
             return o.MaturePastedTrees && PasteTracker.IsMarked(spawner);
         }
 
+        /// <summary>
+        /// Whether something <paramref name="spawner"/> is growing in fully grown
+        /// should also arrive with its first harvest ready (fruit or nectar).
+        /// Only ever asked at the moment of that first growth, so it fills once.
+        /// </summary>
+        public static bool ShouldFillFirstHarvest(GameObject spawner)
+        {
+            Options o = Options.Current;
+            return (o.FirstHarvestReady || o.AlwaysInstant) && ShouldMatureBranchesOf(spawner);
+        }
+
+        /// <summary>Instant regrowth for a Bonbon trunk's nectar.</summary>
+        public static bool ShouldRefillNectar(GameObject trunk)
+        {
+            Options o = Options.Current;
+            return o.AlwaysInstant && o.IsEnabled(TreeFamily.Bonbon) && TreeFamilies.Of(trunk) == TreeFamily.Bonbon;
+        }
+
+        /// <summary>
+        /// Tops a Bonbon trunk's nectar storage up to capacity, the way its own
+        /// production does (SpaceTreePlant.Instance.ProduceUpdate): same element,
+        /// same temperature rule, same AddLiquid call. The trunk's own
+        /// OnStorageChange handler then raises Fullness and the state machine moves
+        /// to harvest by itself, now or on entering production.
+        /// </summary>
+        public static void FillNectar(GameObject trunk)
+        {
+            if (trunk == null)
+            {
+                return;
+            }
+
+            SpaceTreePlant.Instance smi = trunk.GetSMI<SpaceTreePlant.Instance>();
+            Storage storage = trunk.GetComponent<Storage>();
+            PrimaryElement pe = trunk.GetComponent<PrimaryElement>();
+            if (smi == null || storage == null || pe == null || smi.def.productElement == null)
+            {
+                return;
+            }
+
+            float mass = storage.RemainingCapacity();
+            if (mass <= 0f)
+            {
+                return;
+            }
+
+            Element product = smi.def.productElement;
+            // Native constant: ProduceUpdate keeps the liquid 8 K above its freezing point.
+            float temperature = Mathf.Max(pe.Temperature, product.lowTemp + 8f);
+            storage.AddLiquid(product.id, mass, temperature, byte.MaxValue, 0);
+            Log.Verbose(trunk, "nectar filled (+" + mass.ToString("0.##") + " kg).");
+        }
+
+        public static void FillNectarSoon(GameObject trunk)
+        {
+            if (GameScheduler.Instance == null)
+            {
+                return;
+            }
+
+            GameScheduler.Instance.Schedule("MatureTrees.Nectar", 1f, _ =>
+            {
+                if (trunk != null)
+                {
+                    FillNectar(trunk);
+                }
+            });
+        }
+
         public static bool ShouldRefillAfterHarvest(GameObject branch)
         {
             Options o = Options.Current;

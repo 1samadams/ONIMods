@@ -33,6 +33,23 @@ namespace MatureTrees.Patches
         }
     }
 
+    /// <summary>
+    /// Bonbon nectar lives in the trunk's storage, not on the branches. Its state
+    /// machine leaves harvest through harvestCompleted, whose only Enter is this
+    /// method, whether a farmer emptied it or a pipe drew from it.
+    /// </summary>
+    [HarmonyPatch(typeof(SpaceTreePlant), nameof(SpaceTreePlant.UnsetReadyToHarvest))]
+    internal static class SpaceTreePlant_UnsetReadyToHarvest
+    {
+        private static void Postfix(SpaceTreePlant.Instance smi)
+        {
+            if (smi != null && Maturity.ShouldRefillNectar(smi.gameObject))
+            {
+                Maturity.FillNectarSoon(smi.gameObject);
+            }
+        }
+    }
+
     /// <summary>Ovagro: segments stay grown; their fruit (Maturity2) is what is harvested.</summary>
     [HarmonyPatch(typeof(VineBranch.Instance), nameof(VineBranch.Instance.ResetFruitGrowProgress))]
     internal static class VineBranch_ResetFruitGrowProgress

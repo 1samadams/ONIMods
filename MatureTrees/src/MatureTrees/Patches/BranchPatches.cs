@@ -44,7 +44,13 @@ namespace MatureTrees.Patches
     [HarmonyPatch(typeof(PlantBranchGrower), nameof(PlantBranchGrower.GrowBranchUpdate))]
     internal static class PlantBranchGrower_GrowBranchUpdate
     {
-        private static void Postfix(PlantBranchGrower.Instance smi)
+        /// <summary>Branch count before the native update spawns anything.</summary>
+        private static void Prefix(PlantBranchGrower.Instance smi, out int __state)
+        {
+            __state = smi != null ? smi.CurrentBranchCount : -1;
+        }
+
+        private static void Postfix(PlantBranchGrower.Instance smi, int __state)
         {
             if (smi == null || !Maturity.ShouldMatureBranchesOf(smi.gameObject))
             {
@@ -54,6 +60,16 @@ namespace MatureTrees.Patches
             int guard = smi.def.BRANCH_OFFSETS?.Length ?? 0;
             while (guard-- > 0 && smi.SpawnRandomBranch())
             {
+            }
+
+            // A Bonbon's first branches, all at once: its first nectar comes with
+            // them. Keyed on "had none before this update", so a tree that merely
+            // replaces a lost branch is not refilled. Arbor has nothing to fill.
+            if (__state == 0 && smi.CurrentBranchCount > 0
+                && TreeFamilies.Of(smi.gameObject) == TreeFamily.Bonbon
+                && Maturity.ShouldFillFirstHarvest(smi.gameObject))
+            {
+                Maturity.FillNectar(smi.gameObject);
             }
 
             if (smi.CurrentBranchCount >= smi.MaxBranchesAllowedAtOnce)
@@ -103,6 +119,14 @@ namespace MatureTrees.Patches
 
             growing.OverrideMaturityLevel(1f);
             Log.Verbose(segment, "spawned by " + Log.Describe(spawner) + ", grown in fully.");
+
+            // First fruit, at the segment's birth only. Entering 'mature' does not
+            // reset Maturity2 (only the harvest states do), so the segment's own
+            // SIM_4000ms check moves it to harvestReady.
+            if (Maturity.ShouldFillFirstHarvest(spawner))
+            {
+                Maturity.Fill(segment, Db.Get().Amounts.Maturity2, "first fruit");
+            }
         }
     }
 

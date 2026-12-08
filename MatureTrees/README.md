@@ -17,7 +17,8 @@ complete.
 |---|---|---|
 | Pasted trees grow in fully grown | on | Only trees created by a template paste. Trunk and every branch/vine/stalk mature once; afterwards a normal plant. |
 | Every tree: new branches grow in fully grown | off | Every tree of an enabled type. The trunk grows at normal speed; once mature, its branches appear fully grown. Harvest regrowth is normal. |
-| Every tree: instant regrowth (cheat) | off | The above, plus harvested branches (Arbor, Bonbon) and fruit (Ovagro, Tower Kelp) refill about a second after harvest. |
+| First fruit and nectar ready | on | Whenever a tree grows in fully grown under the options above, its first harvest is ready too: Ovagro/Tower Kelp segments are born with ripe fruit, a Bonbon's nectar is full when its first branches appear. Once only; afterwards normal speed. (Arbor's harvest is the branch itself, so nothing extra.) |
+| Every tree: instant regrowth (cheat) | off | The above (including a ready first harvest), plus harvested branches (Arbor, Bonbon), fruit (Ovagro, Tower Kelp) and Bonbon nectar refill about a second after harvest. |
 
 **Tree families.** Arbor, Bonbon, Ovagro, Tower Kelp, each on/off. A DLC you do
 not own is simply never touched.
@@ -66,6 +67,12 @@ that folder.
 3. Paste Ovagro and Tower Kelp with room to grow. Expect the chain to fill to its
    limit, each segment mature.
 4. Harvest a branch: it regrows at normal speed (instant regrowth off).
+4a. With "First fruit and nectar ready" on: pasted Ovagro/Tower Kelp segments
+   show harvest-ready within ~4 s of being born; a pasted Bonbon shows ready for
+   harvest as its branches appear. After that first harvest, fruit and nectar
+   regrow at normal speed. With it off, they start empty as before.
+4b. With instant regrowth on: harvest Bonbon nectar (by hand and by pipe); it
+   refills about a second later.
 5. Plant a tree from a seed: nothing changes (every-tree options off).
 6. Paste a template with ordinary plants: nothing changes.
 7. Save, reload: no errors; nothing further happens to the pasted trees.

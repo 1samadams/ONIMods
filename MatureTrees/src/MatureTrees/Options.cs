@@ -36,8 +36,13 @@ namespace MatureTrees
             Scope), JsonProperty]
         public bool MatureAllTrees { get; set; }
 
+        [Option("First fruit and nectar ready",
+            "When a tree selected above grows in fully grown, its first harvest is ready too: Ovagro and Tower Kelp segments are born carrying ripe fruit, and a Bonbon Tree's nectar is full when its first branches appear. Once only; after that first harvest everything regrows at normal speed. Arbor needs nothing extra: a grown branch is its harvest.",
+            Scope), JsonProperty]
+        public bool FirstHarvestReady { get; set; }
+
         [Option("Every tree: instant regrowth (cheat)",
-            "Everything the option above does, plus harvested branches (Arbor, Bonbon) and harvested fruit (Ovagro, Tower Kelp) refill about a second after harvest. Changes the game's balance.",
+            "Everything the options above do, including a ready first harvest, plus harvested branches (Arbor, Bonbon), fruit (Ovagro, Tower Kelp) and Bonbon nectar refill about a second after harvest. Changes the game's balance.",
             Scope), JsonProperty]
         public bool AlwaysInstant { get; set; }
 
@@ -60,6 +65,7 @@ namespace MatureTrees
         {
             MaturePastedTrees = true;
             MatureAllTrees = false;
+            FirstHarvestReady = true;
             AlwaysInstant = false;
             ArborTree = true;
             BonbonTree = true;
