@@ -1,0 +1,22 @@
+[h1]v1.1.0 -- settings move into the game[/h1]
+
+[h2]No more config.json[/h2]
+Open the [b]Mods[/b] menu and click the gear icon next to Lumen. Each of the five fixtures has its own section:
+[list]
+[*][b]Enabled[/b] -- off hides it from the build menu and research tree. Fixtures already built keep working.
+[*][b]Power (W)[/b] -- draw while lit, 0.1 to 100.
+[*][b]Extra sensor reach (tiles)[/b] -- how far beyond its beam a fixture notices Duplicants, 0 to 32.
+[*][b]Stays lit (seconds)[/b] -- how long it stays on after the last Duplicant leaves, 0 to 60.
+[/list]
+[b]Reset to default[/b] restores the stock values. Changes need a restart; the game offers one when you save.
+
+[h2]Your settings now survive updates[/h2]
+The old config.json lived inside the mod folder, which Steam overwrites on every update, so any changes you made were quietly reset. Settings are now stored in the game's shared mods config folder, where updates can't touch them.
+
+[b]If you had customised config.json, your values are migrated[/b] on first launch. Nothing to do. (An old SensorRadius value, from before the sensor followed the beam, is not carried over.)
+
+[h2]Also[/h2]
+[list]
+[*]Rebuilt and checked against the current game version.
+[*]New Workshop art.
+[/list]

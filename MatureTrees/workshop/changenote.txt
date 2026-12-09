@@ -1,0 +1,10 @@
+[h1]v0.1.0 -- first release[/h1]
+
+Arbor Trees, Bonbon Trees, Ovagro Nodes and Tower Kelp grow their branches, vines and stalks in fully grown.
+[list]
+[*]Pasted trees (debug or sandbox templates) come out complete instead of as a bare trunk.
+[*]Their first harvest is ready too: ripe Ovagro and Tower Kelp fruit, and a full Bonbon nectar store.
+[*]Optional: extend it to every tree, or turn on instant regrowth after harvest (a cheat, off by default).
+[*]Each tree type can be switched on or off. Trees from DLC you don't own are never touched.
+[/list]
+Settings are in the Mods menu (gear icon), apply without a restart, and survive updates. Nothing is written to your save.
