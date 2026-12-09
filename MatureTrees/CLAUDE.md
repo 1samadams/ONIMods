@@ -34,5 +34,6 @@ a game update; it was written against build 764025.
 Release.
 
 ## Status
-Built, not yet run in game. Nothing in the README's test checklist has been
-verified.
+Playtested in game by the user on 2026-12-09 and approved for Workshop
+upload.
+Package with `tools/package.ps1 MatureTrees`.

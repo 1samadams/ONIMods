@@ -46,7 +46,7 @@ them, and they take effect without a restart.
   entities behind as unattached props that block a position. Use a trunk-only
   Arbor template. (Bonbon branches remove themselves; Arbor's are not started by
   the game. See `docs/implementation-notes.md`.)
-- Not yet verified in game. See the test checklist below.
+- Playtested in game by the author on 2026-12-09. The checklist below is what to re-run after a game update.
 
 ## Build and install
 

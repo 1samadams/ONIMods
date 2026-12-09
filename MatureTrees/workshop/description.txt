@@ -1,0 +1,30 @@
+Arbor Trees, Bonbon Trees, Ovagro Nodes and Tower Kelp grow their branches, vines and stalks in fully grown, instead of one at a time from zero.
+
+[h2]Why[/h2]
+Pasting a tree from a template (debug Paste Template, or the sandbox paste screen) gives you a mature trunk and [b]no branches[/b]. The game discards the branches stored in the template and regrows them slowly. With this mod a pasted tree comes out complete, with its first harvest ready.
+
+[h2]Options[/h2]
+Mods menu, gear icon. Changes apply right away, with no restart, and survive mod updates.
+
+[b]Which trees[/b] (these stack):
+[list]
+[*][b]Pasted trees grow in fully grown[/b] (on): only trees created by a template paste. They mature once, then behave like any other plant.
+[*][b]Every tree: new branches grow in fully grown[/b] (off): every tree of an enabled type, however it was planted. The trunk still grows at normal speed.
+[*][b]First fruit and nectar ready[/b] (on): Ovagro and Tower Kelp segments are born with ripe fruit, and a Bonbon Tree's nectar is full when its branches appear. Once only; after that, normal speed.
+[*][b]Every tree: instant regrowth (cheat)[/b] (off): all of the above, plus harvested branches, fruit and Bonbon nectar refill about a second after harvest.
+[/list]
+
+[b]Tree types:[/b] Arbor, Bonbon, Ovagro and Tower Kelp, each on or off. Trees from a DLC you don't own are never touched.
+
+[h2]What it will not do[/h2]
+[list]
+[*]Place a branch anywhere the game would not. Every branch is still created by the game's own code.
+[*]Touch ordinary plants, seeds or any other kind of tree.
+[*]Save anything to your save file. Safe to add or remove at any time.
+[/list]
+
+[h2]Known limitations[/h2]
+[list]
+[*]Ovagro and Tower Kelp still take about a minute to fill in: each segment is born mature, but the game lets a segment grow the next one only every few seconds.
+[*]Arbor templates that include explicit branches can leave stray branch props behind. Use a trunk-only Arbor template.
+[/list]

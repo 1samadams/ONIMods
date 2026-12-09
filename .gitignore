@@ -32,3 +32,6 @@ project.assets.json
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---- Workshop upload kits (tools/package.ps1) ----
+publish/

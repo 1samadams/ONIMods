@@ -1,0 +1,8 @@
+{
+  "project": "src/AutoMachines/AutoMachines.csproj",
+  "configuration": "Release",
+  "staticID": "ONI.AutoMachines",
+  "publishedFileId": "3779252781",
+  "changenote": "STEAM-UPDATE-NOTES.txt",
+  "upload": true
+}
