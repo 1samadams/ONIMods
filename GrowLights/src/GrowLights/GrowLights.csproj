@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    TargetFramework (net48), LangVersion, the game references and the
+    Microsoft.NETFramework.ReferenceAssemblies package all come from
+    Directory.Build.props at the monorepo root. Only what is specific to this
+    mod lives here. Layout copied from Mature Trees, which copied Lumen: the reference for a
+    PLib-options mod in this repo.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>GrowLights</AssemblyName>
+    <RootNamespace>GrowLights</RootNamespace>
+    <Version>0.1.0</Version>
+    <EnableDefaultItems>true</EnableDefaultItems>
+    <!--
+      Directory.Build.props sets this false so Klei's DLLs stay out of the
+      output. PLib arrives via NuGet and must land in the output folder for the
+      ILRepack step to find and merge it.
+    -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      The REAL Documents folder, not $(USERPROFILE)\Documents: OneDrive Known
+      Folder Move redirects it and the game follows the redirect.
+    -->
+    <DocumentsDir>$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))</DocumentsDir>
+    <ModDeployDir>$(DocumentsDir)\Klei\OxygenNotIncluded\mods\Local\GrowLights</ModDeployDir>
+    <ModAssetsDir>$(MSBuildProjectDirectory)\..\..\mod</ModAssetsDir>
+    <StageDir>$(MSBuildProjectDirectory)\..\..\dist\GrowLights</StageDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Options uses Newtonsoft attributes and PLib serialises through it. -->
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GameLibsDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PLib" Version="4.25.0" />
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.34.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    MergePLib lives in ILRepack.targets beside this file; that file's existence
+    is load-bearing in Release (see the comment inside it, and the repo CLAUDE.md).
+  -->
+
+  <Target Name="StageMod" AfterTargets="MergePLib">
+    <MakeDir Directories="$(StageDir)" />
+    <Copy SourceFiles="$(MergedAssembly)" DestinationFolder="$(StageDir)" />
+    <Copy SourceFiles="$(ModAssetsDir)\mod.yaml;$(ModAssetsDir)\mod_info.yaml"
+          DestinationFolder="$(StageDir)" />
+    <Message Importance="high" Text="GrowLights staged at $(StageDir)" />
+  </Target>
+
+  <!--
+    ContinueOnError is deliberate: Controlled Folder Access can block writes to
+    Documents. A blocked deploy must not fail the build; copy dist/ by hand.
+  -->
+  <Target Name="DeployToLocalMods" AfterTargets="StageMod">
+    <MakeDir Directories="$(ModDeployDir)" ContinueOnError="WarnAndContinue" />
+    <Copy SourceFiles="$(MergedAssembly)" DestinationFolder="$(ModDeployDir)"
+          ContinueOnError="WarnAndContinue" Condition="Exists('$(ModDeployDir)')" />
+    <Copy SourceFiles="$(ModAssetsDir)\mod.yaml;$(ModAssetsDir)\mod_info.yaml" DestinationFolder="$(ModDeployDir)"
+          ContinueOnError="WarnAndContinue" Condition="Exists('$(ModDeployDir)')" />
+    <Message Importance="high" Condition="Exists('$(ModDeployDir)\GrowLights.dll')"
+             Text="GrowLights deployed to $(ModDeployDir)" />
+    <Message Importance="high" Condition="!Exists('$(ModDeployDir)\GrowLights.dll')"
+             Text="GrowLights could NOT auto-deploy (Controlled Folder Access?). Copy $(StageDir) to $(ModDeployDir) manually." />
+  </Target>
+
+</Project>
