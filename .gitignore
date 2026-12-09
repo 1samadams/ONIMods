@@ -35,3 +35,7 @@ desktop.ini
 
 # ---- Workshop upload kits (tools/package.ps1) ----
 publish/
+
+# ---- Extracted Klei art (tools/extract_kanim.py): never commit ----
+GrowLights/art/klei-extracted/
+GrowLights/art/work/
