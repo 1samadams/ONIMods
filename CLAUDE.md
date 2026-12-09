@@ -105,5 +105,11 @@ against the loader rules above, the pinned `staticID` and PLib merging, and adds
 the preview, gallery, description and an `UPLOAD.txt` checklist. Workshop art
 lives in `<Mod>/workshop/source/`, never in `mod/`. The user does the upload.
 
+**Every mod carries a `version: MAJOR.MINOR.PATCH` in `mod/mod_info.yaml`, always.**
+Bump it in the same change as anything that will ship (PATCH for fixes, MINOR
+for features or new options, MAJOR for anything that breaks saves or settings).
+Releases are tagged `<Mod>-v<version>`; `package.ps1` refuses to package a
+tagged version whose source has changed since the tag.
+
 **Never change a published mod's `staticID`** to fix a packaging problem — it is
 the mod's identity in save files and orphans existing subscribers' settings.

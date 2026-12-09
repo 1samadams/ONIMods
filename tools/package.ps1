@@ -110,14 +110,28 @@ if (Test-Path $infoYaml) {
     if ((Read-YamlValue $infoYaml 'APIVersion') -ne '2') { $errors.Add('mod_info.yaml: APIVersion must be 2.') }
     if (-not (Read-YamlValue $infoYaml 'minimumSupportedBuild')) { $warnings.Add('mod_info.yaml has no minimumSupportedBuild.') }
     $version = Read-YamlValue $infoYaml 'version'
-    if (-not $version) { $warnings.Add('mod_info.yaml has no version: the kit cannot name a release tag.') }
+    if (-not $version) { $errors.Add('mod_info.yaml has no version. Every mod carries one (MAJOR.MINOR.PATCH).') }
+    elseif ($version -notmatch '^\d+\.\d+\.\d+$') { $errors.Add("mod_info.yaml version '$version' is not MAJOR.MINOR.PATCH.") }
 }
 
-# The package must come from committed source.
+# The package must come from committed source, and a released version is never
+# reused: if <Mod>-v<version> is already tagged and the mod's source has
+# changed since, the version must be bumped first.
 Push-Location $repo
 try {
     $dirty = git status --porcelain -- "$Mod/src" "$Mod/mod"
     $commit = (git rev-parse --short HEAD).Trim()
+    if ($version) {
+        $releasedTag = "$Mod-v$version"
+        git rev-parse -q --verify "refs/tags/$releasedTag" | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            git diff --quiet $releasedTag HEAD -- "$Mod/src" "$Mod/mod"
+            if ($LASTEXITCODE -ne 0 -or $dirty) {
+                $errors.Add("$version was already released (tag $releasedTag) and $Mod has changed since. Bump version in $Mod/mod/mod_info.yaml.")
+            }
+            else { $warnings.Add("$version is already released (tag $releasedTag) and nothing has changed: this is a re-upload of the same version.") }
+        }
+    }
 } finally { Pop-Location }
 if ($dirty) { $warnings.Add("Uncommitted changes under $Mod/src or $Mod/mod: this package does not match a commit.") }
 if (-not $cfg.upload) { $warnings.Add("publish.json says this mod is not meant for upload.") }
@@ -159,13 +173,13 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-$tag = if ($version) { "$Mod-v$version" } else { $null }
+$tag = "$Mod-v$version"
 $itemLine = if ($cfg.publishedFileId) { "Update existing item https://steamcommunity.com/sharedfiles/filedetails/?id=$($cfg.publishedFileId)" } else { 'New item, or an existing one whose ID is not yet recorded in workshop/publish.json' }
 $checklist = @"
 $title  --  upload kit
 Built from commit $commit$(if ($dirty) { ' PLUS UNCOMMITTED CHANGES' })  ($($cfg.configuration))
 staticID  $staticID
-version   $(if ($version) { $version } else { '(none in mod_info.yaml)' })
+version   $version
 
 Steam item: $itemLine
 
@@ -177,7 +191,8 @@ Steam item: $itemLine
 5. Change notes:    $(if ($cfg.changenote) { 'changenote.txt (paste the relevant section)' } else { '(none: write one, or add a changenote file to publish.json)' })
 6. Gallery:         add the images in gallery\ on the item page after uploading.
 7. After uploading: subscribe, disable the local copy in mods\Local, and check that it loads.
-$(if ($tag) { "8. Tag the release:  git tag $tag $commit; git push origin $tag" })
+8. Tag the release:  git tag $tag $commit; git push origin $tag
+   (the tag is what stops this version number being reused for different code)
 "@
 Set-Content (Join-Path $kit 'UPLOAD.txt') $checklist -Encoding UTF8
 
