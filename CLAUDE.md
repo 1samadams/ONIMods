@@ -98,11 +98,12 @@ level of the package and counts just `*.dll`, `*.po`, and the directories
 package of metadata alone is rejected with "No compatible mod found". Full rules
 in `AutoMachines/CLAUDE.md`.
 
-**Build upload kits with `tools/package.ps1 <Mod>`**, not by hand. It builds the
-mod with the configuration in `<Mod>/workshop/publish.json`, copies
-`dist/<Mod>/` into `publish/<Mod>/` (gitignored) without loose images, checks it
-against the loader rules above, the pinned `staticID` and PLib merging, and adds
-the preview, gallery, description and an `UPLOAD.txt` checklist. Workshop art
+**Build upload kits with `tools/package.ps1 <Mod>`** (or `-All`), not by hand.
+It rebuilds the mod, only if its source changed, with the configuration in
+`<Mod>/workshop/publish.json`, copies `dist/<Mod>/` into `publish/<Mod>/`
+(gitignored) without loose images, checks it against the loader rules above, the
+pinned `staticID` and PLib merging, and adds the preview, gallery, description,
+Workshop tags and an `UPLOAD.txt` checklist. Workshop art
 lives in `<Mod>/workshop/source/`, never in `mod/`. The user does the upload.
 
 **Every mod carries a `version: MAJOR.MINOR.PATCH` in `mod/mod_info.yaml`, always.**

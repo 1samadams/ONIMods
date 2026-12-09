@@ -79,12 +79,14 @@ Then enable the mod from the in-game **Mods** menu and restart.
 ## Publishing to the Steam Workshop
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\package.ps1 <Mod>
+powershell -ExecutionPolicy Bypass -File tools\package.ps1 <Mod>   # one mod
+powershell -ExecutionPolicy Bypass -File tools\package.ps1 -All     # every mod changed since its last release tag
 ```
 
-builds the mod and assembles everything for one upload in `publish/<Mod>/`: the
-content folder, `preview.jpg`, gallery images, description, change notes and an
-`UPLOAD.txt` checklist. It refuses to produce a kit that breaks the rules below,
+rebuilds the mod if its source changed since the last build, then assembles
+everything for one upload in `publish/<Mod>/`: the content folder,
+`preview.jpg`, gallery images, description, change notes, the Workshop tags to
+tick, and an `UPLOAD.txt` checklist. It refuses to produce a kit that breaks the rules below,
 or whose `staticID` differs from the one pinned in `<Mod>/workshop/publish.json`.
 Workshop art lives in `<Mod>/workshop/source/`. The upload itself is manual.
 
