@@ -3,7 +3,7 @@
   "configuration": "Release",
   "staticID": "ONI.AutoMachines",
   "publishedFileId": "3779252781",
-  "changenote": "STEAM-UPDATE-NOTES.txt",
+  "changenote": "workshop/changenote.txt",
   "upload": true,
   "tags": [
     "Tweaks",

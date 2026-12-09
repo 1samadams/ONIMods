@@ -1,0 +1,6 @@
+[h1]Workshop page refresh -- no gameplay changes[/h1]
+[list]
+[*]New Workshop art and a rewritten description.
+[*]Now also tagged for The Prehistoric Planet Pack and The Aquatic Planet Pack. The mod has always supported every DLC; only the tags were missing.
+[*]Still v0.4.2. Your doors and settings are untouched.
+[/list]

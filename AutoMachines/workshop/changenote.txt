@@ -1,0 +1,5 @@
+[h1]Workshop page refresh -- no gameplay changes[/h1]
+[list]
+[*]New Workshop art and a rewritten description, listing all 25 automated buildings by base game and DLC.
+[*]The mod is still v1.1. Nothing to do on your side, and your settings are untouched.
+[/list]
