@@ -1,0 +1,18 @@
+A community continuation of Neavo's [b]Fast Insulated Self Sealing AirLock[/b], kept working on current Oxygen Not Included builds and DLC.
+
+A 1x2 manual pressure door that stays a [b]perfect seal[/b] while it animates open for Duplicants. Gas, liquid and heat are all blocked in Auto and Locked; only the explicit [b]Opened[/b] setting lets anything through.
+
+[h2]Upgrading from the original[/h2]
+It keeps the original building ID, so doors in existing saves load without being rebuilt. [b]Disable the original Workshop item first[/b]: running both is not supported.
+
+[h2]Settings[/h2]
+Mods menu, gear icon. [b]Door speed[/b] from 1x to 20x a vanilla manual airlock (default 5x). Requires a restart.
+
+[h2]Worth knowing[/h2]
+[list]
+[*][b]Opened is a deliberate vent.[/b] A door set to Opened is a real hole and will equalise the atmospheres on both sides. That is how you vent a room on purpose.
+[*][b]Automation:[/b] the game drives a wired door to Opened on a green signal, so it vents while the wire is green and seals when it goes red. For a door that stays sealed, leave it on Auto and let Duplicants use it.
+[/list]
+
+[h2]Credits[/h2]
+Neavo, Tuna / mrcyclo, EnemyArea, Davkas, Triggernometry, chromiumboy, gbdickinson and 情深旧忆往昔. The full lineage ships with the mod in NOTICE.md.

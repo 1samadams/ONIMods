@@ -3,5 +3,14 @@
   "configuration": "Debug",
   "staticID": "unlock-all-blueprints",
   "publishedFileId": "",
-  "upload": false
+  "upload": false,
+  "tags": [
+    "Tweaks",
+    "Base Game",
+    "Spaced Out!",
+    "The Frosty Planet Pack",
+    "The Bionic Booster Pack",
+    "The Prehistoric Planet Pack",
+    "The Aquatic Planet Pack"
+  ]
 }

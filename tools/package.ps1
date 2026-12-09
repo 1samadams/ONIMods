@@ -1,33 +1,76 @@
 <#
 .SYNOPSIS
-  Builds one mod and assembles its Steam Workshop upload kit in publish/<Mod>/.
+  Assembles a mod's Steam Workshop upload kit in publish/<Mod>/, rebuilding the
+  mod first only if its source has changed since the last build.
 
 .DESCRIPTION
   Repeatable path from source to "ready to upload". The upload itself stays
   manual. Per mod, settings come from <Mod>/workshop/publish.json and art from
   <Mod>/workshop/source/.
 
-  1. Builds the mod with its documented configuration. The build stages the
-     package into <Mod>/dist/<Mod>/.
+  1. Rebuilds the mod, with its documented configuration, if dist/<Mod>/ is
+     missing or older than anything under <Mod>/src or <Mod>/mod (or the shared
+     Directory.Build.props). Otherwise the existing build is reused. The build
+     stages the package into <Mod>/dist/<Mod>/.
   2. Copies that package to publish/<Mod>/<Mod>/, leaving out loose top-level
      images. They are not mod content, and Steam takes the preview separately.
   3. Checks the package against what the game's loader requires (repo
      CLAUDE.md, "Packaging"). Any failure stops the script and builds no kit.
-  4. Adds the Steam preview, gallery images, description, change notes and an
-     UPLOAD.txt checklist.
+  4. Adds the Steam preview, gallery images, description, change notes, the
+     Workshop tags to tick, and an UPLOAD.txt checklist.
+
+  With -All, does that for every mod marked for upload whose source has changed
+  since its last release tag (<Mod>-v<version>), and skips the rest.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\package.ps1 MatureTrees
-  powershell -ExecutionPolicy Bypass -File tools\package.ps1 Lumen -SkipBuild
+  powershell -ExecutionPolicy Bypass -File tools\package.ps1 Lumen -Rebuild
+  powershell -ExecutionPolicy Bypass -File tools\package.ps1 -All
 #>
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName = 'One')]
 param(
-    [Parameter(Mandatory = $true, Position = 0)][string]$Mod,
-    [switch]$SkipBuild
+    [Parameter(ParameterSetName = 'One', Mandatory = $true, Position = 0)][string]$Mod,
+    [Parameter(ParameterSetName = 'All', Mandatory = $true)][switch]$All,
+    [switch]$Rebuild
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
+
+# Folders whose source counts as "the mod" for change detection.
+function Get-SourcePaths([string]$name) { @("$name/src", "$name/mod", "$name/workshop") }
+
+# ---- -All: one child run per mod that changed since its last release --------
+if ($All) {
+    $results = @()
+    foreach ($settings in Get-ChildItem $repo -Directory | ForEach-Object { Join-Path $_.FullName 'workshop\publish.json' } | Where-Object { Test-Path $_ }) {
+        $name = Split-Path (Split-Path (Split-Path $settings -Parent) -Parent) -Leaf
+        $c = Get-Content $settings -Raw | ConvertFrom-Json
+        if (-not $c.upload) { $results += "SKIP   $name (not for upload)"; continue }
+        Push-Location $repo
+        try {
+            $lastTag = git tag --list "$name-v*" --sort=-v:refname | Select-Object -First 1
+            $changed = $true
+            if ($lastTag) {
+                git diff --quiet $lastTag HEAD -- (Get-SourcePaths $name)
+                $changed = ($LASTEXITCODE -ne 0) -or [bool](git status --porcelain -- (Get-SourcePaths $name))
+            }
+        } finally { Pop-Location }
+        if (-not $changed) { $results += "SKIP   $name (unchanged since $lastTag)"; continue }
+        Write-Host ""
+        Write-Host "======== $name ========" -ForegroundColor Cyan
+        $childArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, $name)
+        if ($Rebuild) { $childArgs += '-Rebuild' }
+        & powershell @childArgs
+        $since = if ($lastTag) { "since $lastTag" } else { 'never released' }
+        $results += if ($LASTEXITCODE -eq 0) { "KIT    $name ($since)" } else { "FAILED $name ($since)" }
+    }
+    Write-Host ""
+    $results | ForEach-Object { Write-Host $_ }
+    if ($results -match '^FAILED') { exit 1 }
+    exit 0
+}
+
 $modDir = Join-Path $repo $Mod
 $settingsFile = Join-Path $modDir 'workshop\publish.json'
 if (-not (Test-Path $settingsFile)) { throw "No $settingsFile. Is '$Mod' a mod folder in this repo?" }
@@ -43,19 +86,38 @@ function Read-YamlValue([string]$file, [string]$key) {
     return $v
 }
 
-# ---- 1. Build -------------------------------------------------------------
+# ---- 1. Build, if anything changed --------------------------------------------
 $project = Join-Path $modDir $cfg.project
-if (-not $SkipBuild) {
-    Write-Host "Building $Mod ($($cfg.configuration))..." -ForegroundColor Cyan
+$dist = Join-Path $modDir "dist\$Mod"
+$builtDll = Join-Path $dist ([IO.Path]::GetFileNameWithoutExtension($project) + '.dll')
+
+$reason = $null
+if ($Rebuild) { $reason = 'forced with -Rebuild' }
+elseif (-not (Test-Path $builtDll)) { $reason = 'no build in dist yet' }
+else {
+    $builtAt = (Get-Item $builtDll).LastWriteTimeUtc
+    $inputs = @(Get-ChildItem (Join-Path $modDir 'src'), (Join-Path $modDir 'mod') -Recurse -File |
+        Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' })
+    $inputs += Get-Item (Join-Path $repo 'Directory.Build.props')
+    $newer = $inputs | Where-Object { $_.LastWriteTimeUtc -gt $builtAt } | Select-Object -First 1
+    if ($newer) { $reason = "$($newer.FullName.Substring($repo.Length + 1)) changed since the last build" }
+    else {
+        foreach ($meta in 'mod.yaml', 'mod_info.yaml') {
+            $a = Join-Path $modDir "mod\$meta"; $b = Join-Path $dist $meta
+            if (-not (Test-Path $b) -or (Get-Content $a -Raw) -ne (Get-Content $b -Raw)) { $reason = "dist's $meta differs from mod\$meta"; break }
+        }
+    }
+}
+
+if ($reason) {
+    Write-Host "Building $Mod ($($cfg.configuration)): $reason" -ForegroundColor Cyan
     Push-Location $repo   # NuGet sources are repo-scoped (NuGet.config here).
     try {
         & dotnet build $project -c $cfg.configuration -nologo -v minimal
         if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE); no kit produced." }
     } finally { Pop-Location }
 }
-
-$dist = Join-Path $modDir "dist\$Mod"
-if (-not (Test-Path $dist)) { throw "$dist does not exist. Build first (drop -SkipBuild)." }
+else { Write-Host "$Mod is up to date; reusing the build in dist." -ForegroundColor Cyan }
 
 # ---- 2. Kit folder ----------------------------------------------------------
 $kit = Join-Path $repo "publish\$Mod"
@@ -189,9 +251,10 @@ Steam item: $itemLine
 3. Title:           $title
 4. Description:     description.txt$(if (-not (Test-Path $descFile)) { ' (the short one from mod.yaml; add workshop\description.txt for a BBCode page)' })
 5. Change notes:    $(if ($cfg.changenote) { 'changenote.txt (paste the relevant section)' } else { '(none: write one, or add a changenote file to publish.json)' })
-6. Gallery:         add the images in gallery\ on the item page after uploading.
-7. After uploading: subscribe, disable the local copy in mods\Local, and check that it loads.
-8. Tag the release:  git tag $tag $commit; git push origin $tag
+6. Workshop tags:   tick $(if ($cfg.tags) { $cfg.tags -join ', ' } else { '(none listed in publish.json)' })
+7. Gallery:         add the images in gallery\ on the item page after uploading.
+8. After uploading: subscribe, disable the local copy in mods\Local, and check that it loads.
+9. Tag the release:  git tag $tag $commit; git push origin $tag
    (the tag is what stops this version number being reused for different code)
 "@
 Set-Content (Join-Path $kit 'UPLOAD.txt') $checklist -Encoding UTF8

@@ -1,0 +1,17 @@
+An [b]Insulated Farm Tile[/b] and an [b]Insulated Hydroponic Farm Tile[/b] that insulate exactly like a vanilla Insulated Tile. Plants can still be watered and fertilised from outside, so a temperature-controlled grow room can be sealed off and fed by pipe.
+
+Both cost 200 kg of raw minerals, build at vanilla farm-tile speed, and unlock with [b]Gourmet Meal Preparation[/b], next to their vanilla counterparts under Farm > Farming.
+
+[h2]Insulation[/h2]
+By default the tiles match a vanilla Insulated Tile, so building them from a better material still makes them better: Ceramic beats Igneous Rock, and Insulation beats everything. The 2019 original insulated about three times worse than this, which is why players reported it leaking.
+
+[h2]Settings[/h2]
+Mods menu, gear icon. Both need a restart.
+[list]
+[*][b]Insulation model:[/b] like a vanilla Insulated Tile (default), or constant whatever the build material.
+[*][b]Insulation strength:[/b] 0.00001 to 1, default 0.01, the vanilla value.
+[/list]
+Settings live in the game's shared mods config folder, so Workshop updates don't reset them.
+
+[h2]Upgrading from an earlier version[/h2]
+A continuation of Bokonon's [b]Insulated Farm Tiles[/b] by way of erotel's [b]Insulated Farm Tiles (Fixed)[/b]. Tiles placed by either load into this one. [b]Don't run it alongside either of them:[/b] all three register the same buildings. Disable the old one, enable this. Full credits ship with the mod in NOTICE.md.

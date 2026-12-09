@@ -1,0 +1,25 @@
+Five motion-activated light fixtures. Each draws [b]1 W[/b] and stays dark, and unpowered, until a Duplicant walks into its light. Duplicants still get the lit-workspace work speed bonus, without you lighting an empty base.
+
+[h2]The lights[/h2]
+Under [b]Furniture > Lights[/b], unlocked by [b]Logic Control[/b] research alongside the Duplicant Motion Sensor.
+[list]
+[*][b]Lumen Spotlight:[/b] ceiling, 1800 lux cone, range 4. 25 kg metal.
+[*][b]Lumen Panel Light:[/b] ceiling, 1800 lux cone, range 8. 50 kg glass.
+[*][b]Lumen Floodlight:[/b] ceiling, 2400 lux cone, range 12. 100 kg refined metal.
+[*][b]Lumen Floor Lamp:[/b] 1x2 floor lamp, 1400 lux circle, range 5. 50 kg metal.
+[*][b]Lumen Sentry Light:[/b] ceiling, 1800 lux cone, range 8, and senses 12 tiles beyond its beam so a corridor is lit before anyone arrives. 100 kg refined metal.
+[/list]
+A fixture switches on when a Duplicant stands somewhere it actually lights, following the beam's real shape and respecting walls. That is the same condition the game uses for the work speed bonus.
+
+[h2]Why 1 W isn't overpowered[/h2]
+The lights are dark whenever nobody is under them. Farms need [i]continuous[/i] light, so Sun Lamps keep their job, and you can't light a whole base with them because they aren't on.
+
+[h2]Rotation[/h2]
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1715709940]Rotate Everything[/url] installed, the four ceiling fixtures can be aimed in all four directions; the beam, glow and sensor all follow. Without it they point down, because the stock game cannot aim a cone light.
+
+[h2]Settings[/h2]
+Mods menu, gear icon next to Lumen. Per fixture: enabled, power (W), extra sensor reach and how long it stays lit. Changes need a restart, which the game offers when you save.
+
+Settings live in the game's shared mods config folder, so Workshop updates no longer reset them. Values from an older config.json are migrated on first launch.
+
+[b]Vanilla lights are not touched.[/b] No existing building is patched.

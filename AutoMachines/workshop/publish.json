@@ -4,5 +4,14 @@
   "staticID": "ONI.AutoMachines",
   "publishedFileId": "3779252781",
   "changenote": "STEAM-UPDATE-NOTES.txt",
-  "upload": true
+  "upload": true,
+  "tags": [
+    "Tweaks",
+    "Base Game",
+    "Spaced Out!",
+    "The Frosty Planet Pack",
+    "The Bionic Booster Pack",
+    "The Prehistoric Planet Pack",
+    "The Aquatic Planet Pack"
+  ]
 }

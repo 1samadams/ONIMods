@@ -1,0 +1,27 @@
+Duplicant-operated fabricators run on their own once their materials are delivered. Nobody has to stand at the Rock Crusher any more.
+
+[h2]25 buildings, base game and every DLC[/h2]
+[list]
+[*][b]Base game:[/b] Rock Crusher, Metal Refinery, Glass Forge, Supermaterial Refinery, Microbe Musher, Electric Grill, Gas Range, Egg Cracker, Textile Loom, Exosuit Forge, Apothecary, Emulsifier, Plywood Press, Clothing Refashionator
+[*][b]DLC:[/b] Sludge Press, Diamond Press, Plant Pulverizer, Blastshot Maker, Deep Fryer, Sushi Bar, Crafting Station, Soldering Station, Nuclear Apothecary, Orbital Data Collection Lab, Manual Radbolt Generator
+[/list]
+You don't need any particular DLC. Buildings you don't own simply never appear.
+
+[h2]Vanilla where it counts[/h2]
+[list]
+[*][b]Recipes, outputs and masses are identical to vanilla.[/b] The mod patches the existing buildings in place instead of cloning them.
+[*][b]Nothing is written to your saves.[/b] A save made with the mod still loads without it.
+[*]Skill and attribute speed bonuses don't apply to an automated machine, since no Duplicant is operating it.
+[/list]
+
+[h2]Settings[/h2]
+Open the [b]Mods[/b] menu and click the gear icon next to Auto Machines. Every building has its own checkbox, sorted into Base Game, DLC Buildings, Balance Sensitive and Experimental. Changes apply after a restart. The one Experimental entry, the Oil Refinery, is off by default and not yet verified in game.
+
+Your settings live in the game's shared mods config folder, so Workshop updates don't reset them. A customised config.json from an older version is migrated on first launch.
+
+[h2]Two worth a look before you play[/h2]
+Both ship enabled, and both remove Duplicant labour from something the game otherwise gates behind it, so you may prefer them off (Balance Sensitive):
+[list]
+[*][b]Orbital Data Collection Lab:[/b] an orbital module produces research databanks with no Duplicant aboard.
+[*][b]Manual Radbolt Generator:[/b] it still consumes its uranium, but Duplicant labour was its whole cost over the powered generator.
+[/list]

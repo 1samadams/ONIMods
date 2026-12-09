@@ -1,0 +1,8 @@
+Unlocks every Printing Pod blueprint (building facades, artables, clothing items, balloon artist facades, sticker bombs, equippable facades and monument parts) regardless of Colony Achievement progress or Klei account unlock status.
+
+[h2]Worth knowing[/h2]
+[list]
+[*]It changes only what the game offers you. Your Klei account's unlocks are untouched, and uninstalling the mod puts you back where you were.
+[*]Something built with a blueprint you hadn't unlocked isn't offered again once the mod is removed.
+[*]Single-player. Untested in shared saves with players who don't have the mod.
+[/list]
